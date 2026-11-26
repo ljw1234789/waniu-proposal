@@ -359,35 +359,38 @@ h1 {
   .cover-main {
     grid-template-areas: "copy" "byline" "art" "meta";
     grid-template-rows: auto auto minmax(min-content, 1fr) auto;
-    min-height: calc(100svh - var(--nav-height));
-    padding-block: clamp(1.2rem, 4svh, 2.2rem) max(.85rem, env(safe-area-inset-bottom));
+    width: 100%;
+    min-height: calc(100svh - var(--nav-height) - 1px);
+    padding-block: clamp(1.2rem, 4svh, 2.2rem) 0;
   }
-  .cover-copy { margin-top: 0; text-align: center; }
+  .cover-copy { margin-top: 0; padding-inline: var(--gutter); text-align: center; }
   .cover-meta { display: contents; }
-  .byline { grid-area: byline; text-align: center; }
-  .cover-media { align-self: center; width: min(100%, 27rem); margin: .85rem auto; }
+  .byline { grid-area: byline; padding-inline: var(--gutter); text-align: center; }
+  .cover-media { align-self: center; width: min(100%, 31rem); margin: .75rem auto; }
   .cover-media img {
-    height: clamp(12.75rem, 43svh, 28rem);
+    --edge-fade: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+      linear-gradient(to bottom, transparent, #000 15%, #000 77%, transparent);
+    height: clamp(12.75rem, 46svh, 29rem);
     object-position: 43% center;
-    border: 1px solid rgba(203, 216, 252, .3);
-    border-radius: 1.4rem;
-    mask-image: none;
+    -webkit-mask-image: var(--edge-fade);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--edge-fade);
+    mask-composite: intersect;
   }
-  .cover-media figcaption { width: 100%; text-align: center; }
+  .cover-media figcaption { width: calc(100% - 2 * var(--gutter)); text-align: center; }
   h1 { font-size: clamp(1.98rem, 8.65vw, 3.4rem); }
   h1 span { display: block; }
   .wordmark { margin: 0 0 .45em; font-size: .6em; letter-spacing: .065em; }
   .cover-actions {
     position: sticky;
     z-index: 2;
-    bottom: max(.85rem, env(safe-area-inset-bottom));
+    bottom: 0;
     grid-area: meta;
     justify-content: space-between;
     flex-wrap: nowrap;
     gap: .45rem;
-    padding: .55rem .62rem .55rem .9rem;
-    border: 1px solid #c0cff3;
-    border-radius: 1.08rem;
+    padding: .65rem var(--gutter) calc(.65rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #c0cff3;
     background: var(--tint);
     color: #142460;
   }
